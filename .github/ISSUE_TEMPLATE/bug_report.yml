@@ -1,0 +1,59 @@
+name: Bug report
+description: Something does not work as described in the README.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. Please leave out personal data (addresses, tokens, IP addresses, account IDs) in text, logs and screenshots.
+  - type: input
+    id: version
+    attributes:
+      label: Version of this project
+      placeholder: e.g. 0.3.1
+    validations:
+      required: true
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version
+      description: Settings → About. Write "n/a" if this project does not run in Home Assistant.
+      placeholder: e.g. 2026.12.2
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install it?
+      options:
+        - Home Assistant Marketplace
+        - Manual copy
+        - Docker / other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. …
+        2. …
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or diagnostics
+      description: Relevant log lines or a diagnostics download (Settings → Devices & services → the integration → ⋮ → Download diagnostics). Remove personal data first.
+      render: text
+  - type: textarea
+    id: config
+    attributes:
+      label: Card or integration configuration
+      description: YAML of the card or the options you chose, if relevant.
+      render: yaml

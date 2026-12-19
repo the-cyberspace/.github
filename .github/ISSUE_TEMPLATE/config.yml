@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/the-cyberspace/.github/blob/main/SECURITY.md
+    about: Please report security problems privately, not as a public issue.
+  - name: All projects
+    url: https://github.com/the-cyberspace
+    about: Overview of all cards and integrations by the-cyberspace.

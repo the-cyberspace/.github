@@ -1,0 +1,33 @@
+# Reusable workflow: checks a repository against the shared house style.
+# Use it from a repository with:
+#   jobs:
+#     house-style:
+#       uses: the-cyberspace/.github/.github/workflows/house-style.yml@main
+#       with:
+#         kind: A
+name: House style
+
+on:
+  workflow_call:
+    inputs:
+      kind:
+        description: "A = Marketplace project, B = documentation/configuration"
+        type: string
+        default: A
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+      - uses: actions/checkout@v4
+        with:
+          repository: the-cyberspace/.github
+          path: shared
+      - name: Check house style
+        run: python3 shared/scripts/house_style_check.py --repo repo --kind "${{ inputs.kind }}" --org shared
