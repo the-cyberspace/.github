@@ -2,6 +2,9 @@
 
 Thanks for your interest! Issues and pull requests are welcome.
 
+New ideas and extensions are always welcome. Open a feature request in the repository of the project
+(**New issue** → **Feature request**) and describe what you would like to see.
+
 - Open an issue first for larger changes, so we can agree on the approach.
 - Keep pull requests small and focused; one change per pull request.
 - Run the tests (`pytest` for integrations, `npm test` for cards) before you open a pull request.

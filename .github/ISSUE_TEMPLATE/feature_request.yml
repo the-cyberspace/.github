@@ -2,6 +2,10 @@ name: Feature request
 description: An idea for something new or better.
 labels: [enhancement]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing your idea! New ideas and extensions are always welcome, big or small. Please leave out personal data (addresses, tokens, IP addresses, account IDs).
   - type: textarea
     id: problem
     attributes:

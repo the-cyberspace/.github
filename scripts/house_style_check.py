@@ -7,7 +7,7 @@ A = {"cache-stats-card","ensemble-plume-card","sun-shadow-card","river-level-car
 B = {"open-koppelingen"}
 ORDER = ["Installation","What you can do with it","What you get","Configuration","Setup","How the data is updated",
          "Privacy and data use","Data sources and attribution","Known limitations","Troubleshooting","Removal","Languages",
-         "Development","Support this project","Trademarks","Licence"]
+         "Development","Support this project","Trademarks","Contributing","Licence"]
 # synoniemen die niet meer mogen (altijd de canonieke naam gebruiken)
 SYNONYMS = {"License":"Licence","Credits and license":"Licence","Privacy":"Privacy and data use","Data usage":"Privacy and data use",
             "Data updates and data use":"How the data is updated","How data is updated":"How the data is updated",
@@ -18,6 +18,8 @@ SYNONYMS = {"License":"Licence","Credits and license":"Licence","Privacy":"Priva
             "Nederlands (kort)":"### Nederlands onder Languages","Screenshots":"'See it in action' bovenaan",
             "See it in action":"'**See it in action.**' als alinea bovenaan","How it looks in Home Assistant":"'See it in action' bovenaan",
             "Entities":"What you get","Requirements":"### Requirements onder Installation"}
+# zin die in elke README hoort (HOUSE_STYLE §2.10); regeleinden mogen ertussen
+IDEAS = re.compile(r"New\s+ideas\s+and\s+extensions\s+are\s+always\s+welcome", re.I)
 # gedeeld via the-cyberspace/.github (mag ook per repo)
 SHARED = [".github/ISSUE_TEMPLATE/bug_report.yml",".github/ISSUE_TEMPLATE/feature_request.yml",".github/ISSUE_TEMPLATE/config.yml",
           ".github/PULL_REQUEST_TEMPLATE.md","CONTRIBUTING.md","SECURITY.md"]
@@ -37,6 +39,7 @@ def check(p, kind, org=None):
     t = re.sub(r"<!--.*?-->", "", open(rd, encoding="utf-8").read(), flags=re.S); issues = []
     heads = heads_of(t)
     if t.lstrip().startswith("# ") is False: issues.append("README begint niet met '# Naam'")
+    if not IDEAS.search(t): issues.append("README zegt niet dat nieuwe ideeën en uitbreidingen welkom zijn (§2.10)")
     for h in heads:
         if kind == "A" and h in SYNONYMS: issues.append(f"kop '{h}' → {SYNONYMS[h]}")
     if kind == "A":

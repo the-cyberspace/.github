@@ -21,13 +21,16 @@ One look for every repository. Cards follow STYLE.md in each card repository for
    `## Installation` (with `### Requirements` first when needed) · `## What you can do with it` · `## What you get` ·
    `## Configuration` (cards) or `## Setup` (integrations) · `## How the data is updated` · `## Privacy and data use` ·
    `## Data sources and attribution` · `## Known limitations` · `## Troubleshooting` · `## Removal` ·
-   `## Languages` (with `### Nederlands`) · `## Development` · `## Support this project` · `## Trademarks` (only when needed) · `## Licence`
+   `## Languages` (with `### Nederlands`) · `## Development` · `## Support this project` · `## Trademarks` (only when needed) · `## Contributing` · `## Licence`
    Project-specific sections (for example `## Actions`, `## Look and theming`, `## Examples`) are allowed; they stay next to the
    fixed section they belong to. Synonyms are not allowed: Privacy / Data usage → Privacy and data use, Data and licences /
    Data and attribution / Credits → Data sources and attribution, Entities → What you get, Demo and development → Development,
    Not affiliated → Trademarks, Translations → Languages, a separate `## Nederlands` → `### Nederlands` under Languages,
    `## Screenshots` / `## See it in action` / `## How it looks…` → the `**See it in action.**` paragraph at the top.
 9. British spelling for headings: **Licence** (not License).
+10. `## Contributing` always says that new ideas and extensions are welcome, with a link to the feature request form:
+    `New ideas and extensions are always welcome. Open a [feature request](https://github.com/the-cyberspace/<repo>/issues/new?template=feature_request.yml) and describe what you would like to see.`
+    This sentence is in **every** README (public and private, every kind); the profile says it in its own words.
 
 ## 3. Badges (shields.io, flat style)
 - Marketplace: `Marketplace-available-41BDF5`, `Marketplace-custom repository-41BDF5` or `Marketplace-pending approval-orange` — exactly one.
@@ -49,9 +52,10 @@ One look for every repository. Cards follow STYLE.md in each card repository for
 - Topics always: `home-assistant`, `marketplace` + `homeassistant-integration` (integrations) or `lovelace-card` + `dashboard-card` (cards), then 2–6 subject topics.
 
 ## 7. Light pattern (kind B)
-`# Name` → one-line tagline in bold → badges (licence, last commit) → `## What's inside` → content sections → `## Licence` (if licensed). No "Hi there! :wave:", no emoji in title or description.
+`# Name` → one-line tagline in bold → badges (licence, last commit) → `## What's inside` → content sections → `## Contributing` (with the sentence from §2.10) → `## Licence` (if licensed). No "Hi there! :wave:", no emoji in title or description.
 
 ## 8. Check
 - `scripts/house_style_check.py` in `the-cyberspace/.github` checks a repository against this file.
+  It also checks that the README says that new ideas and extensions are welcome (§2.10).
 - Every kind-A repository runs it in `.github/workflows/house-style.yml`, which calls the reusable workflow
   `the-cyberspace/.github/.github/workflows/house-style.yml@main` (separate from `validate`, so a style issue never turns the validate badge red).
