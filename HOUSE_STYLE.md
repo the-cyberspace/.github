@@ -33,7 +33,7 @@ One look for every repository. Cards follow STYLE.md in each card repository for
     This sentence is in **every** README (public and private, every kind); the profile says it in its own words.
 
 ## 3. Badges (shields.io, flat style)
-- Marketplace: `Marketplace-available-41BDF5`, `Marketplace-custom repository-41BDF5` or `Marketplace-pending approval-orange` — exactly one.
+- Marketplace: `Marketplace-available-41BDF5`, `Marketplace-custom repository-41BDF5` or `Marketplace-pending approval-orange` — exactly one. An archived repository whose content moved elsewhere uses `Marketplace-moved to <repository>-lightgrey`, linked to the new repository.
 - Order and labels as in §2; same colours in every repo; no badges for things that do not exist (no CI badge without CI).
 
 ## 4. Images

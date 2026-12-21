@@ -44,7 +44,7 @@ def check(p, kind, org=None):
         if kind == "A" and h in SYNONYMS: issues.append(f"kop '{h}' → {SYNONYMS[h]}")
     if kind == "A":
         if not re.search(r"<picture>.{0,400}icon", "\n".join(t.splitlines()[:10]), re.S): issues.append("geen icoon-<picture> bovenaan")
-        mp = len(re.findall(r"Marketplace-(available|custom%20repository|pending%20approval)", t))
+        mp = len(re.findall(r"Marketplace-(available|custom%20repository|pending%20approval|moved%20to%20[A-Za-z0-9%-]+)", t))
         if mp != 1: issues.append(f"{mp} Marketplace-badges (moet 1)")
         for need, pat in [("release","github/v/release"),("min HA","label=Home%20Assistant"),("validate","workflow/status/"),
                           ("licence","github/license"),("stars","github/stars"),("downloads","github/downloads"),
