@@ -1,0 +1,21 @@
+# Public gitleaks configuration for all the-cyberspace repositories.
+# The default rules plus generic rules only. Private names are never listed here:
+# high-entropy IDs are checked as SHA-256 hashes (id-hashes.txt, scripts/secret_hash_check.py),
+# everything else is checked by the local pre-commit hook of the maintainer.
+title = "the-cyberspace secret scan"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "lan-address"
+description = "Private LAN address (192.168.x.x). Use 192.0.2.x (RFC 5737) in examples and tests."
+regex = '''\b192\.168\.\d{1,3}\.\d{1,3}\b'''
+keywords = ["192.168."]
+
+[allowlist]
+description = "Public identifiers that look like keys"
+regexTarget = "line"
+regexes = [
+  '''(?i)dataset_?key''',
+]

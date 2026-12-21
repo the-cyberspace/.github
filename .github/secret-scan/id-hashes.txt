@@ -1,0 +1,8 @@
+# SHA-256 of private high-entropy IDs (lower case). Only IDs with 128 bits of randomness belong here:
+# short or guessable values would be revealed by their hash.
+29e46c9f0174e33443425b8148867df8def6a6646495822be1b3ddce096d2a8b
+5a29306c5a84947d74642bfff013c7f986303f6b2512b5db27737987d22c6830
+d17d5c439bbae42789f38304d27d5df840fa0b0e6b07003be92cb903aa7a17d1
+d2ae685ab001ea592f338d8e994d898da7ce714e782f2bce73258ef4f823b16c
+dac504f54271ba12c4d09b74edeaf177ac35955c474817e45faa21fb1fc2e795
+f0db3aaf55afc72d6c7fd65240c257f7322aac1e795f35a2f0531c501744e590

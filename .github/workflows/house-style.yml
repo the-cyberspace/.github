@@ -31,3 +31,6 @@ jobs:
           path: shared
       - name: Check house style
         run: python3 shared/scripts/house_style_check.py --repo repo --kind "${{ inputs.kind }}" --org shared
+
+  secrets:
+    uses: the-cyberspace/.github/.github/workflows/secret-scan.yml@main
