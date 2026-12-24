@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """House style check: python3 house_style_check.py <folder-with-clones> [--org <clone of the-cyberspace/.github>]
 or in the CI of one repo: python3 house_style_check.py --repo . [--kind A|B]. Lists deviations; exit code 1 if there are any."""
-import os, re, sys
+import glob, os, re, sys
 A = {"cache-stats-card","ensemble-plume-card","sun-shadow-card","river-level-card","ha-ensemble-plume","home-and-neighbourhood-nl",
      "valhalla-travel-time","monitor-for-cloudflare"}
 B = {"open-koppelingen"}
@@ -25,6 +25,43 @@ SHARED = [".github/ISSUE_TEMPLATE/bug_report.yml",".github/ISSUE_TEMPLATE/featur
           ".github/PULL_REQUEST_TEMPLATE.md","CONTRIBUTING.md","SECURITY.md"]
 OWN = [".github/dependabot.yml","CHANGELOG.md","LICENSE"]
 
+# Theme variables (kind A, 24 Dec 2026): cards look like stock Home Assistant and follow a theme only through standard HA
+# variables or an own --<card>-* hook, never through private RF tokens. Private tokens fail; a missing fallback or a
+# hard-coded colour is a warning (printed, not failing).
+PRIVATE = re.compile(r"--rf-[\w-]+|rf-huisstijl|rf-stijl\.js|rfHass\b")
+VAR = re.compile(r"var\(\s*(--[\w-]+)\s*(,)?")
+HEX = re.compile(r"(?<![\w&])#[0-9a-fA-F]{3,8}\b")
+# HA always defines these, so a fallback is optional
+CORE = re.compile(r"^--(primary|secondary|disabled)-(text|background)-color$|^--(card-background|divider|primary|accent)-color$"
+                  r"|^--ha-(space|font|border-radius|card|section)-|^--mdc-icon-size$|^--state-|^--rgb-")
+
+def card_sources(p):
+    pats = ("src/**/*.js", "src/**/*.ts", "*.js")
+    out = []
+    for pat in pats:
+        out += [f for f in glob.glob(os.path.join(p, pat), recursive=True)
+                if not re.search(r"node_modules|/dist/|\.min\.|/demo/|/tests?/|rollup|vite|eslint|prettier", f)]
+    return sorted(set(out))
+
+def check_theme_vars(p):
+    errors, warnings = [], []
+    for f in card_sources(p):
+        rel = os.path.relpath(f, p)
+        for n, line in enumerate(open(f, encoding="utf-8", errors="ignore"), 1):
+            s = line.strip()
+            if s.startswith(("//", "*", "/*")): continue
+            for m in PRIVATE.finditer(line):
+                errors.append(f"{rel}:{n}: private RF token '{m.group(0)}' (use an HA theme variable or --<card>-* hook)")
+            for m in VAR.finditer(line):
+                v, fb = m.group(1), m.group(2)
+                if not fb and not CORE.search(v) and not v.startswith("--tc-") and not v.startswith("--" + os.path.basename(os.path.abspath(p)).split("-card")[0]):
+                    warnings.append(f"{rel}:{n}: var({v}) without fallback")
+            bare = HEX.findall(re.sub(r"var\([^)]*\)|light-dark\([^)]*\)", "", line))
+            if bare and "fill=" not in line and "stroke=" not in line:
+                warnings.append(f"{rel}:{n}: hard-coded colour {', '.join(bare)} outside var()/light-dark() fallback")
+    return errors, warnings
+
+
 def heads_of(t):
     out, fence = [], False
     for ln in t.split("\n"):
@@ -33,6 +70,8 @@ def heads_of(t):
             m = re.match(r"^## (.+?)\s*$", ln)
             if m: out.append(m.group(1))
     return out
+
+WARNINGS = []
 
 def check(p, kind, org=None):
     rd = os.path.join(p, "README.md")
@@ -59,6 +98,7 @@ def check(p, kind, org=None):
             if not os.path.exists(os.path.join(p, f)) and not (org and os.path.exists(os.path.join(org, f))): issues.append("missing " + f)
         for f in OWN:
             if not os.path.exists(os.path.join(p, f)): issues.append("missing " + f)
+        e, w = check_theme_vars(p); issues += e; WARNINGS.extend(w)
     else:
         if ":wave:" in t[:400] or "Hi there" in t[:400]: issues.append("starts with 'Hi there! :wave:'")
         if not re.search(r"^\*\*[^*].+\*\*\s*$", t, re.M): issues.append("no bold tagline")
@@ -81,6 +121,9 @@ def main(a):
         issues = check(p, kind, org); tot += len(issues)
         print(f"{r} [{kind}]: {'OK' if not issues else str(len(issues)) + ' deviations'}")
         for i in issues: print("   - " + i)
+        for w in WARNINGS[:10]: print("   ~ warning: " + w)
+        if len(WARNINGS) > 10: print(f"   ~ ... {len(WARNINGS) - 10} more warnings")
+        WARNINGS.clear()
     print(f"Total: {tot}")
     return 1 if tot else 0
 
